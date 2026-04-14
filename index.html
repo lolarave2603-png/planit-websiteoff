@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan'it — Ton planning, enfin déchargé.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #3D9B8F; --teal-light: #5BB5A8; --teal-pale: #EBF8F5;
+    --orange: #E8834A; --orange-pale: #FFF3EC;
+    --dark: #2C3E50; --text: #1A2533; --text-mid: #4A5568; --text-light: #8FA3B1;
+    --bg: #F7F9FC; --white: #FFFFFF; --border: #E2EAF0;
+    --pro: #4A90D9; --school: #48BB78; --perso: #9B72CF;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+    --radius: 14px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'DM Sans',sans-serif; color:var(--text); background:var(--white); overflow-x:hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    background:rgba(255,255,255,0.93); backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 5%; height:64px;
+  }
+  .nav-logo { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--teal); text-decoration:none; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--text-mid); font-size:0.95rem; font-weight:500; transition:color .2s; padding:0.25rem 0; border-bottom:2px solid transparent; }
+  .nav-links a:hover, .nav-links a.active { color:var(--teal); border-bottom-color:var(--teal); }
+  .nav-ctas { display:flex; gap:0.75rem; align-items:center; }
+  .btn-ghost { padding:.5rem 1.1rem; border:1.5px solid var(--border); border-radius:8px; background:transparent; color:var(--text-mid); font-family:'DM Sans',sans-serif; font-size:.9rem; cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block; }
+  .btn-ghost:hover { border-color:var(--teal); color:var(--teal); }
+  .btn-primary { padding:.5rem 1.2rem; border:none; border-radius:8px; background:var(--teal); color:white; font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:600; cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:var(--teal-light); transform:translateY(-1px); box-shadow:0 4px 14px rgba(61,155,143,.35); }
+
+  /* ── HERO ── */
+  .hero {
+    padding-top:64px; min-height:100vh;
+    display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4rem;
+    padding-left:7%; padding-right:5%;
+    background:linear-gradient(135deg,#F0F7F6 0%,#F7F9FC 60%,#FFF8F4 100%);
+    position:relative; overflow:hidden;
+  }
+  .hero::before { content:''; position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(61,155,143,.08) 0%,transparent 70%); top:-100px; right:-100px; pointer-events:none; }
+  .hero-badge { display:inline-flex; align-items:center; gap:.5rem; background:var(--teal-pale); color:var(--teal); border:1px solid rgba(61,155,143,.3); padding:.35rem .9rem; border-radius:50px; font-size:.82rem; font-weight:600; margin-bottom:1.5rem; animation:fadeInUp .6s ease both; }
+  .hero h1 { font-family:'DM Serif Display',serif; font-size:clamp(2.8rem,5vw,4rem); line-height:1.1; margin-bottom:1.4rem; animation:fadeInUp .6s .1s ease both; }
+  .hero h1 em { font-style:italic; color:var(--teal); }
+  .hero-desc { font-size:1.05rem; color:var(--text-mid); line-height:1.7; max-width:480px; margin-bottom:2rem; animation:fadeInUp .6s .2s ease both; }
+  .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.8rem; animation:fadeInUp .6s .3s ease both; }
+  .btn-hero-primary { padding:.85rem 2rem; background:var(--teal); color:white; border:none; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600; cursor:pointer; transition:all .25s; text-decoration:none; box-shadow:0 4px 16px rgba(61,155,143,.3); display:inline-block; }
+  .btn-hero-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(61,155,143,.4); }
+  .btn-hero-secondary { padding:.85rem 2rem; background:white; color:var(--teal); border:2px solid var(--teal); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600; cursor:pointer; transition:all .25s; text-decoration:none; display:inline-block; }
+  .btn-hero-secondary:hover { background:var(--teal-pale); }
+  .hero-proof { font-size:.83rem; color:var(--text-light); animation:fadeInUp .6s .4s ease both; }
+  .hero-proof span { margin-right:1.2rem; }
+  .hero-proof span::before { content:'✦ '; }
+  .hero-right { position:relative; z-index:1; animation:fadeInRight .7s .2s ease both; }
+  .calendar-card { background:white; border-radius:18px; box-shadow:var(--shadow-lg); overflow:hidden; border:1px solid var(--border); }
+  .calendar-header { background:var(--dark); color:white; padding:.85rem 1.2rem; font-size:.9rem; font-weight:600; }
+  .cal-legend { display:flex; gap:1rem; padding:.7rem 1.2rem; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+  .cal-legend span { font-size:.75rem; font-weight:600; display:flex; align-items:center; gap:.35rem; }
+  .dot { width:8px; height:8px; border-radius:50%; }
+  .dot-pro{background:var(--pro)} .dot-school{background:var(--school)} .dot-perso{background:var(--perso)} .dot-ia{background:var(--orange)}
+  .cal-days-header { display:grid; grid-template-columns:repeat(7,1fr); border-bottom:1px solid var(--border); }
+  .cal-day-name { padding:.5rem 0; text-align:center; font-size:.75rem; font-weight:600; color:var(--text-light); }
+  .cal-week { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; padding:6px; background:var(--bg); }
+  .cal-cell { min-height:58px; background:white; border-radius:6px; padding:4px; overflow:hidden; }
+  .cal-cell-date { font-size:.7rem; font-weight:600; color:var(--text-mid); margin-bottom:3px; }
+  .cal-event { border-radius:4px; padding:2px 4px; font-size:.62rem; color:white; font-weight:500; margin-bottom:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ev-pro{background:var(--pro)} .ev-school{background:var(--school)} .ev-perso{background:var(--perso)} .ev-ia{background:var(--orange)}
+
+  /* ── PROPS BAR ── */
+  .props-bar { background:white; border-top:1px solid var(--border); padding:2.5rem 7%; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+  .prop-card { text-align:center; padding:1.5rem; border-radius:var(--radius); background:var(--bg); border:1px solid var(--border); transition:all .25s; }
+  .prop-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+  .prop-icon { font-size:2rem; margin-bottom:.75rem; }
+  .prop-card h3 { font-size:1rem; font-weight:600; margin-bottom:.4rem; }
+  .prop-card p { font-size:.875rem; color:var(--text-mid); line-height:1.5; }
+
+  /* ── FEATURES ── */
+  .features { padding:6rem 7%; background:var(--bg); }
+  .section-label { text-align:center; font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin-bottom:.75rem; }
+  .section-title { text-align:center; font-family:'DM Serif Display',serif; font-size:clamp(1.8rem,3vw,2.5rem); color:var(--text); margin-bottom:.75rem; }
+  .section-sub { text-align:center; color:var(--text-mid); font-size:1rem; max-width:520px; margin:0 auto 3.5rem; line-height:1.6; }
+  .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+  .feature-card { background:white; border-radius:var(--radius); padding:2rem; border:1px solid var(--border); box-shadow:var(--shadow-sm); transition:all .25s; position:relative; overflow:hidden; cursor:default; }
+  .feature-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--teal); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+  .feature-card:hover::before { transform:scaleX(1); }
+  .feature-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .feature-icon { font-size:1.8rem; margin-bottom:1rem; display:block; }
+  .feature-card h3 { font-size:1.05rem; font-weight:700; margin-bottom:.5rem; }
+  .feature-card p { font-size:.875rem; color:var(--text-mid); line-height:1.6; }
+
+  /* ── DASHBOARD PREVIEW ── */
+  .dashboard-section { padding:6rem 7%; background:white; }
+  .dashboard-preview { margin-top:3rem; background:var(--bg); border-radius:20px; border:1px solid var(--border); box-shadow:var(--shadow-lg); overflow:hidden; display:grid; grid-template-columns:200px 1fr; }
+  .dash-sidebar { background:var(--dark); padding:1.5rem 0; }
+  .dash-logo { font-family:'DM Serif Display',serif; font-size:1.2rem; color:white; text-align:center; padding:0 1rem 1.5rem; border-bottom:1px solid rgba(255,255,255,.1); margin-bottom:1rem; }
+  .dash-nav-item { padding:.65rem 1.2rem; font-size:.85rem; color:rgba(255,255,255,.65); display:flex; align-items:center; gap:.6rem; cursor:pointer; transition:all .2s; text-decoration:none; }
+  .dash-nav-item.active { background:var(--teal); color:white; font-weight:600; }
+  .dash-nav-item:hover:not(.active) { background:rgba(255,255,255,.05); color:white; }
+  .dash-main { padding:1.5rem; }
+  .dash-header { margin-bottom:1.2rem; }
+  .dash-header h2 { font-size:1.2rem; font-weight:700; }
+  .dash-header p { font-size:.8rem; color:var(--text-light); margin-top:.2rem; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.75rem; margin-bottom:1.2rem; }
+  .kpi-card { background:white; border-radius:10px; padding:1rem; border:1.5px solid; box-shadow:var(--shadow-sm); }
+  .kpi-label { font-size:.7rem; color:var(--text-light); margin-bottom:.4rem; }
+  .kpi-value { font-size:1.3rem; font-weight:700; margin-bottom:.2rem; }
+  .kpi-sub { font-size:.68rem; color:var(--text-light); }
+  .kpi-amber{border-color:#F6AD55} .kpi-amber .kpi-value{color:#D69E2E}
+  .kpi-teal{border-color:var(--teal)} .kpi-teal .kpi-value{color:var(--teal)}
+  .kpi-green{border-color:var(--school)} .kpi-green .kpi-value{color:var(--school)}
+  .kpi-orange{border-color:var(--orange)} .kpi-orange .kpi-value{color:var(--orange)}
+  .charts-row { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-bottom:.75rem; }
+  .chart-box { background:white; border-radius:10px; padding:1rem; border:1px solid var(--border); }
+  .chart-box h4 { font-size:.8rem; font-weight:600; margin-bottom:.75rem; color:var(--text-mid); }
+  .fake-donut { width:90px; height:90px; border-radius:50%; background:conic-gradient(var(--perso) 0% 33%,var(--school) 33% 60%,#48BB7888 60% 80%,#8FA3B1 80% 100%); position:relative; margin:0 auto .5rem; }
+  .fake-donut::after { content:'4h30'; position:absolute; inset:22px; background:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.65rem; font-weight:700; color:var(--text); }
+  .donut-legend { display:flex; flex-wrap:wrap; gap:.3rem .8rem; justify-content:center; }
+  .donut-legend span { font-size:.65rem; color:var(--text-mid); display:flex; align-items:center; gap:.25rem; }
+  .fake-linechart { height:80px; }
+  .fake-linechart svg { width:100%; height:100%; }
+  .reminders-box { background:white; border-radius:10px; padding:1rem; border:1px solid var(--border); }
+  .reminders-box h4 { font-size:.8rem; font-weight:600; margin-bottom:.75rem; }
+  .reminder-row { display:flex; align-items:center; gap:.7rem; padding:.4rem 0; border-bottom:1px solid var(--border); font-size:.78rem; color:var(--text-mid); }
+  .reminder-row:last-child { border-bottom:none; }
+  .reminder-badge { padding:.15rem .5rem; border-radius:4px; font-size:.65rem; font-weight:700; color:white; white-space:nowrap; }
+  .badge-school{background:var(--school)} .badge-pro{background:var(--pro)} .badge-perso{background:var(--perso)}
+
+  /* ── NOTIFICATIONS ── */
+  .notifs-section { padding:6rem 7%; background:linear-gradient(160deg,#0D1B2A 0%,#1A2E3A 50%,#0F2027 100%); color:white; position:relative; overflow:hidden; }
+  .notifs-section::before { content:''; position:absolute; width:500px; height:500px; background:radial-gradient(circle,rgba(61,155,143,.12) 0%,transparent 70%); top:-100px; left:-100px; }
+  .notifs-section .section-label{color:var(--teal-light)} .notifs-section .section-title{color:white} .notifs-section .section-sub{color:rgba(255,255,255,.55)}
+  .notifs-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; position:relative; z-index:1; }
+  .iphone-wrap { display:flex; justify-content:center; }
+  .iphone { width:240px; background:#1C1C1E; border-radius:36px; border:6px solid #2C2C2E; box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06); overflow:hidden; }
+  .iphone-notch { background:black; height:26px; width:90px; margin:6px auto; border-radius:14px; }
+  .iphone-screen { padding:0 10px 16px; }
+  .iphone-time { text-align:center; color:white; font-size:2rem; font-weight:700; letter-spacing:-1px; margin:4px 0 2px; }
+  .iphone-date { text-align:center; color:rgba(255,255,255,.55); font-size:.7rem; margin-bottom:10px; }
+  .iphone-notif { background:rgba(255,255,255,.1); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:8px 10px; margin-bottom:6px; }
+  .iphone-notif-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  .iphone-notif-app { display:flex; align-items:center; gap:5px; font-size:.6rem; font-weight:600; color:rgba(255,255,255,.7); }
+  .iphone-app-dot { width:14px; height:14px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:.5rem; }
+  .iphone-notif-time { font-size:.55rem; color:rgba(255,255,255,.4); }
+  .iphone-notif-title { font-size:.7rem; font-weight:700; color:white; margin-bottom:2px; }
+  .iphone-notif-body { font-size:.6rem; color:rgba(255,255,255,.6); line-height:1.4; }
+  .iphone-home { width:80px; height:4px; background:rgba(255,255,255,.3); border-radius:2px; margin:10px auto 2px; }
+  .notif-explanation { display:flex; gap:1.2rem; margin-bottom:1.8rem; padding:1.2rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:12px; transition:all .2s; }
+  .notif-explanation:hover { background:rgba(255,255,255,.08); }
+  .notif-bar { width:4px; border-radius:2px; flex-shrink:0; }
+  .notif-exp-title { font-size:.95rem; font-weight:700; margin-bottom:.3rem; }
+  .notif-exp-body { font-size:.85rem; color:rgba(255,255,255,.55); line-height:1.5; }
+
+  /* ── PRICING ── */
+  .pricing-section { padding:6rem 7%; background:var(--bg); }
+  .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; margin-top:3rem; max-width:820px; margin-left:auto; margin-right:auto; }
+  .pricing-card { background:white; border-radius:var(--radius); padding:2rem; border:1.5px solid var(--border); box-shadow:var(--shadow-sm); transition:all .25s; }
+  .pricing-card.featured { border-color:var(--teal); box-shadow:0 0 0 4px rgba(61,155,143,.1),var(--shadow-md); position:relative; }
+  .pricing-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .pricing-badge { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--teal); color:white; padding:.2rem .9rem; border-radius:50px; font-size:.75rem; font-weight:700; white-space:nowrap; }
+  .pricing-name { font-size:1rem; font-weight:600; color:var(--text-mid); margin-bottom:.5rem; }
+  .pricing-price { font-family:'DM Serif Display',serif; font-size:2.5rem; color:var(--text); display:flex; align-items:baseline; gap:.25rem; margin-bottom:.25rem; }
+  .pricing-price small { font-size:.85rem; font-family:'DM Sans',sans-serif; color:var(--text-light); }
+  .pricing-sub { font-size:.8rem; color:var(--text-light); margin-bottom:1.5rem; }
+  .pricing-feats { list-style:none; margin-bottom:1.5rem; }
+  .pricing-feats li { padding:.4rem 0; font-size:.875rem; color:var(--text-mid); display:flex; align-items:center; gap:.6rem; border-bottom:1px solid var(--border); }
+  .pricing-feats li:last-child { border-bottom:none; }
+  .check{color:var(--teal);font-weight:700}
+  .pricing-btn { width:100%; padding:.75rem; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.9rem; font-weight:600; cursor:pointer; transition:all .2s; border:none; }
+  .pricing-btn-outline { background:white; border:2px solid var(--teal); color:var(--teal); }
+  .pricing-btn-outline:hover { background:var(--teal-pale); }
+  .pricing-btn-filled { background:var(--teal); color:white; box-shadow:0 4px 14px rgba(61,155,143,.3); }
+  .pricing-btn-filled:hover { background:var(--teal-light); transform:translateY(-1px); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { padding:6rem 7%; background:white; }
+  .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:3rem; }
+  .testi-card { background:var(--bg); border-radius:var(--radius); padding:1.8rem; border:1px solid var(--border); transition:all .25s; }
+  .testi-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+  .testi-stars { color:#F6AD55; font-size:1rem; margin-bottom:.75rem; }
+  .testi-text { font-size:.9rem; color:var(--text-mid); line-height:1.7; margin-bottom:1rem; font-style:italic; }
+  .testi-author { display:flex; align-items:center; gap:.75rem; }
+  .testi-avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; font-weight:700; color:white; }
+  .testi-name { font-size:.85rem; font-weight:600; }
+  .testi-role { font-size:.75rem; color:var(--text-light); }
+
+  /* ── FAQ ── */
+  .faq-section { padding:6rem 7%; background:var(--bg); }
+  .faq-list { max-width:680px; margin:3rem auto 0; }
+  .faq-item { background:white; border-radius:10px; border:1px solid var(--border); margin-bottom:.75rem; overflow:hidden; }
+  .faq-question { padding:1.2rem 1.5rem; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:600; font-size:.95rem; transition:background .2s; }
+  .faq-question:hover { background:var(--teal-pale); }
+  .faq-question::after { content:'+'; font-size:1.3rem; color:var(--teal); transition:transform .3s; }
+  .faq-item.open .faq-question::after { transform:rotate(45deg); }
+  .faq-answer { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .faq-answer-inner { padding:0 1.5rem 1.2rem; font-size:.9rem; color:var(--text-mid); line-height:1.7; }
+  .faq-item.open .faq-answer { max-height:300px; }
+
+  /* ── CTA NEWSLETTER BANNER ── */
+  .cta-banner { padding:5rem 7%; background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 100%); text-align:center; }
+  .cta-banner h2 { font-family:'DM Serif Display',serif; font-size:2rem; color:white; margin-bottom:.75rem; }
+  .cta-banner p { color:rgba(255,255,255,.85); margin-bottom:2rem; font-size:1rem; }
+  .cta-form { display:flex; gap:.75rem; max-width:460px; margin:0 auto; }
+  .cta-input { flex:1; padding:.75rem 1rem; border-radius:8px; border:none; font-family:'DM Sans',sans-serif; font-size:.95rem; outline:none; }
+  .cta-submit { padding:.75rem 1.5rem; background:var(--orange); color:white; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:all .2s; white-space:nowrap; }
+  .cta-submit:hover { background:#d4703a; transform:translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer { background:var(--dark); color:rgba(255,255,255,.65); padding:3rem 7% 2rem; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:2rem; }
+  .footer-logo { font-family:'DM Serif Display',serif; font-size:1.4rem; color:white; margin-bottom:.75rem; }
+  .footer-desc { font-size:.85rem; line-height:1.6; margin-bottom:1rem; }
+  .footer-col h4 { font-size:.85rem; font-weight:700; color:white; margin-bottom:.9rem; }
+  .footer-col ul { list-style:none; }
+  .footer-col li { margin-bottom:.5rem; }
+  .footer-col a { color:rgba(255,255,255,.55); text-decoration:none; font-size:.85rem; transition:color .2s; }
+  .footer-col a:hover { color:var(--teal-light); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; font-size:.78rem; }
+
+  /* ── MODAL ── */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:999; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+  .modal-overlay.open { display:flex; }
+  .modal { background:white; border-radius:20px; padding:2.5rem; max-width:440px; width:90%; position:relative; animation:modalIn .3s ease; }
+  @keyframes modalIn { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  .modal-close { position:absolute; top:1rem; right:1rem; background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-light); transition:color .2s; }
+  .modal-close:hover { color:var(--text); }
+  .modal h2 { font-family:'DM Serif Display',serif; font-size:1.6rem; margin-bottom:.5rem; }
+  .modal p { font-size:.9rem; color:var(--text-mid); margin-bottom:1.5rem; line-height:1.6; }
+  .modal-form { display:flex; flex-direction:column; gap:.75rem; }
+  .modal-input { padding:.75rem 1rem; border:1.5px solid var(--border); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.95rem; outline:none; transition:border-color .2s; }
+  .modal-input:focus { border-color:var(--teal); }
+  .modal-submit { padding:.85rem; background:var(--teal); color:white; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:all .2s; }
+  .modal-submit:hover { background:var(--teal-light); }
+  .modal-success { text-align:center; padding:1rem 0; }
+  .modal-success-icon { font-size:3rem; margin-bottom:1rem; }
+  .modal-success h3 { font-family:'DM Serif Display',serif; font-size:1.4rem; margin-bottom:.5rem; }
+  .modal-success p { font-size:.9rem; color:var(--text-mid); }
+
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeInRight { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease,transform .6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ══ MODAL INSCRIPTION ══════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent">
+      <h2>Rejoins Plan'it 🎓</h2>
+      <p>Crée ton compte gratuitement et commence à organiser tes semaines alternance en moins de 2 minutes.</p>
+      <div class="modal-form">
+        <input class="modal-input" type="text" placeholder="Prénom" id="signupPrenom">
+        <input class="modal-input" type="email" placeholder="Adresse email" id="signupEmail">
+        <select class="modal-input" id="signupType" style="background:white;cursor:pointer;">
+          <option value="">Tu es en alternance dans quel domaine ?</option>
+          <option>Commerce / Marketing</option>
+          <option>Informatique / Développement</option>
+          <option>Finance / Comptabilité</option>
+          <option>RH / Management</option>
+          <option>Ingénierie</option>
+          <option>Autre</option>
+        </select>
+        <button class="modal-submit" onclick="submitSignup()">Créer mon compte gratuit →</button>
+        <p style="font-size:.75rem;color:var(--text-light);text-align:center;margin-top:.25rem">En t'inscrivant tu acceptes nos <a href="cgu.html" style="color:var(--teal)">CGU</a>. Pas de CB requise.</p>
+      </div>
+    </div>
+    <div class="modal-success" id="modalSuccess" style="display:none">
+      <div class="modal-success-icon">🎉</div>
+      <h3>Bienvenue !</h3>
+      <p>Ton compte est créé. Vérifie ta boîte mail pour activer Plan'it et commencer à organiser tes semaines.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAV ══════════════════════════════════════════════ -->
+<nav>
+  <a href="index.html" class="nav-logo">Plan'it</a>
+  <ul class="nav-links">
+    <li><a href="#features">Fonctionnalités</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="temoignages.html">Témoignages</a></li>
+    <li><a href="#pricing">Tarifs</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+  </ul>
+  <div class="nav-ctas">
+    <a href="connexion.html" class="btn-ghost">Connexion</a>
+    <button class="btn-primary" onclick="openModal()">S'inscrire</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<section class="hero" id="accueil">
+  <div class="hero-left">
+    <div class="hero-badge">🎓 Pensé pour les alternants</div>
+    <h1>Ton planning,<br><em>enfin déchargé.</em></h1>
+    <p class="hero-desc">Plan'it unifie tes semaines école et entreprise dans un seul agenda intelligent. L'IA s'occupe des rappels, des plannings de révision, et des conflits. Fini le stress, fini les oublis.</p>
+    <div class="hero-ctas">
+      <button onclick="openModal()" class="btn-hero-primary">✨ Commencer gratuitement</button>
+      <a href="#dashboard" class="btn-hero-secondary">📅 Voir une démo</a>
+    </div>
+    <p class="hero-proof">
+      <span>Gratuit jusqu'à 1 agenda</span>
+      <span>Sans CB</span>
+      <span>Pensé par des alternants</span>
+    </p>
+  </div>
+  <div class="hero-right">
+    <div class="calendar-card">
+      <div class="calendar-header">📅 Plan'it — Avril 2026</div>
+      <div class="cal-legend">
+        <span><span class="dot dot-pro"></span>Professionnel</span>
+        <span><span class="dot dot-school"></span>École</span>
+        <span><span class="dot dot-perso"></span>Personnel</span>
+        <span><span class="dot dot-ia"></span>Rappel IA</span>
+      </div>
+      <div class="cal-days-header">
+        <div class="cal-day-name">Lun</div><div class="cal-day-name">Mar</div><div class="cal-day-name">Mer</div>
+        <div class="cal-day-name">Jeu</div><div class="cal-day-name">Ven</div><div class="cal-day-name">Sam</div><div class="cal-day-name">Dim</div>
+      </div>
+      <div style="padding:4px 6px 0;font-size:.68rem;font-weight:700;color:var(--school);background:#EBF8F5;">🎓 SEMAINE ÉCOLE</div>
+      <div class="cal-week">
+        <div class="cal-cell"><div class="cal-cell-date">7</div><div class="cal-event ev-school">Cours Mktg</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">8</div><div class="cal-event ev-school">Cours RH</div><div class="cal-event ev-ia">Exam J-7 🔔</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">9</div><div class="cal-event ev-school">TD Compta</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">10</div><div class="cal-event ev-school">Cours Droit</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">11</div><div class="cal-event ev-school">Révisions 📖</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">12</div><div class="cal-event ev-perso">Sport 🏃</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">13</div><div class="cal-event ev-perso">Famille</div></div>
+      </div>
+      <div style="padding:4px 6px 0;font-size:.68rem;font-weight:700;color:var(--pro);background:#EEF5FF;">💼 SEMAINE ENTREPRISE</div>
+      <div class="cal-week">
+        <div class="cal-cell"><div class="cal-cell-date" style="color:var(--teal);font-weight:800;">14</div><div class="cal-event ev-pro">Réunion</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">15</div><div class="cal-event ev-pro">Dev feature</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">16</div><div class="cal-event ev-pro">Point client</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">17</div><div class="cal-event ev-pro">Sprint Rev.</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">18</div><div class="cal-event ev-pro">Daily</div><div class="cal-event ev-ia">Rapport J-3🔔</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">19</div><div class="cal-event ev-perso">Ciné 🎬</div></div>
+        <div class="cal-cell"><div class="cal-cell-date">20</div><div class="cal-event ev-perso">Sport 🏃</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROPS BAR ═════════════════════════════════════════ -->
+<div class="props-bar">
+  <div class="prop-card reveal"><div class="prop-icon">🗓</div><h3>1 agenda unifié</h3><p>École, pro, perso — tout au même endroit, clairement séparé par semaine.</p></div>
+  <div class="prop-card reveal"><div class="prop-icon">🤖</div><h3>IA planificatrice</h3><p>Parle à l'IA pour ajouter un événement. Elle détecte les conflits et propose des créneaux.</p></div>
+  <div class="prop-card reveal"><div class="prop-icon">🧘</div><h3>Zéro stress</h3><p>Rappels J-15, J-7, J-3, J-1 avant chaque exam ou deadline importante.</p></div>
+</div>
+
+<!-- ══ FEATURES ══════════════════════════════════════════ -->
+<section class="features" id="features">
+  <div class="section-label">Fonctionnalités</div>
+  <h2 class="section-title">Tout ce dont tu as besoin</h2>
+  <p class="section-sub">Conçu par des alternants, pour des alternants. Chaque fonctionnalité répond à un problème réel vécu au quotidien.</p>
+  <div class="features-grid">
+    <div class="feature-card reveal"><span class="feature-icon">📅</span><h3>Agenda mensuel unifié</h3><p>Visualise tes semaines école et entreprise en alternance sur une vue mois complète. Plus jamais de confusion entre les deux.</p></div>
+    <div class="feature-card reveal"><span class="feature-icon">🤖</span><h3>Chat IA intégré</h3><p>Dis simplement "ajoute mon cours de marketing mardi à 10h" et l'IA l'intègre dans ton calendrier automatiquement.</p></div>
+    <div class="feature-card reveal"><span class="feature-icon">🔔</span><h3>Rappels intelligents</h3><p>Tu définis le temps dont tu as besoin pour réviser. L'IA envoie des notifications à J-15, J-7, J-3, J-1 selon ton planning réel.</p></div>
+    <div class="feature-card reveal"><span class="feature-icon">🔥</span><h3>Score de pression</h3><p>Un indicateur hebdomadaire pour anticiper les semaines chargées et préserver ton énergie avant d'être débordé.</p></div>
+    <div class="feature-card reveal"><span class="feature-icon">⏱</span><h3>Temps gagné visualisé</h3><p>Vois combien de temps Plan'it t'a fait gagner chaque semaine et comment il se répartit entre loisirs, sport et repos.</p></div>
+    <div class="feature-card reveal"><span class="feature-icon">☀️</span><h3>Résumé journée en 30s</h3><p>Chaque matin, un récap rapide de ta journée avec les événements clés, les notes de l'IA et les rappels du jour.</p></div>
+  </div>
+</section>
+
+<!-- ══ DASHBOARD ═════════════════════════════════════════ -->
+<section class="dashboard-section" id="dashboard">
+  <div class="section-label">Aperçu</div>
+  <h2 class="section-title">Ton tableau de bord</h2>
+  <p class="section-sub">Une vue claire de ta semaine, de ta charge mentale et de tes prochaines échéances.</p>
+  <div class="dashboard-preview reveal">
+    <div class="dash-sidebar">
+      <div class="dash-logo">Plan'it</div>
+      <a href="#accueil" class="dash-nav-item">🏠 Accueil</a>
+      <a href="#dashboard" class="dash-nav-item active">📊 Dashboard</a>
+      <a href="#features" class="dash-nav-item">📅 Agenda</a>
+      <a href="#notifications" class="dash-nav-item">🔔 Rappels</a>
+      <a href="connexion.html" class="dash-nav-item">👤 Profil</a>
+    </div>
+    <div class="dash-main">
+      <div class="dash-header"><h2>Bonjour Lucas 👋 — Tableau de bord</h2><p>Semaine du 14 au 20 avril 2026</p></div>
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-amber"><div class="kpi-label">Score de pression</div><div class="kpi-value">🔥 72/100</div><div class="kpi-sub">Semaine chargée</div></div>
+        <div class="kpi-card kpi-teal"><div class="kpi-label">Temps gagné / semaine</div><div class="kpi-value">⏱ 4h30</div><div class="kpi-sub">vs sem. précédente</div></div>
+        <div class="kpi-card kpi-green"><div class="kpi-label">Tâches complétées</div><div class="kpi-value">✅ 8/11</div><div class="kpi-sub">73% de réussite</div></div>
+        <div class="kpi-card kpi-orange"><div class="kpi-label">Rappels envoyés</div><div class="kpi-value">🔔 5</div><div class="kpi-sub">2 examens à venir</div></div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-box">
+          <h4>⏱ Répartition du temps gagné</h4>
+          <div class="fake-donut"></div>
+          <div class="donut-legend">
+            <span><span class="dot" style="background:var(--perso)"></span>Loisirs 33%</span>
+            <span><span class="dot" style="background:var(--school)"></span>Vie perso 27%</span>
+            <span><span class="dot" style="background:#48BB7888"></span>Sport 20%</span>
+            <span><span class="dot" style="background:var(--text-light)"></span>Repos 20%</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h4>🔥 Score de pression — 4 semaines</h4>
+          <div class="fake-linechart">
+            <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8834A" stop-opacity=".2"/><stop offset="100%" stop-color="#E8834A" stop-opacity="0"/></linearGradient></defs>
+              <path d="M20,15 L100,25 L190,55 L280,28" fill="none" stroke="#E8834A" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M20,15 L100,25 L190,55 L280,28 L280,90 L20,90 Z" fill="url(#lg)"/>
+              <circle cx="20" cy="15" r="4" fill="#E8834A"/><circle cx="100" cy="25" r="4" fill="#E8834A"/>
+              <circle cx="190" cy="55" r="4" fill="#E8834A"/><circle cx="280" cy="28" r="4" fill="#E8834A"/>
+              <text x="20" y="10" font-size="8" fill="#8FA3B1" text-anchor="middle">85</text>
+              <text x="100" y="20" font-size="8" fill="#8FA3B1" text-anchor="middle">78</text>
+              <text x="190" y="50" font-size="8" fill="#8FA3B1" text-anchor="middle">65</text>
+              <text x="280" y="23" font-size="8" fill="#E8834A" text-anchor="middle" font-weight="bold">72</text>
+              <text x="20" y="88" font-size="7" fill="#8FA3B1" text-anchor="middle">Sem. -3</text>
+              <text x="100" y="88" font-size="7" fill="#8FA3B1" text-anchor="middle">Sem. -2</text>
+              <text x="190" y="88" font-size="7" fill="#8FA3B1" text-anchor="middle">Sem. -1</text>
+              <text x="280" y="88" font-size="7" fill="#8FA3B1" text-anchor="middle">Actuelle</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="reminders-box">
+        <h4>🔔 Prochains rappels intelligents</h4>
+        <div class="reminder-row"><span class="reminder-badge badge-school">École</span><span>Examen Marketing — J-7 → Plan de révision suggéré : 3×45 min</span></div>
+        <div class="reminder-row"><span class="reminder-badge badge-pro">Pro</span><span>Rapport de stage à rendre vendredi — J-3 → Créneau jeudi 18h proposé</span></div>
+        <div class="reminder-row"><span class="reminder-badge badge-perso">Perso</span><span>RDV médecin lundi → Rappel J-1 · Déplacement 30 min inclus</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NOTIFICATIONS ═════════════════════════════════════ -->
+<section class="notifs-section" id="notifications">
+  <div class="section-label">Notifications</div>
+  <h2 class="section-title">Toujours au bon moment</h2>
+  <p class="section-sub">Plan'it t'envoie la bonne notification, au bon moment, avec le bon conseil — automatiquement.</p>
+  <div class="notifs-layout">
+    <div class="iphone-wrap reveal">
+      <div class="iphone">
+        <div class="iphone-notch"></div>
+        <div class="iphone-screen">
+          <div class="iphone-time">17:00</div>
+          <div class="iphone-date">Mardi 14 avril</div>
+          <div class="iphone-notif">
+            <div class="iphone-notif-top"><div class="iphone-notif-app"><div class="iphone-app-dot" style="background:var(--school)">📅</div>Plan'it</div><div class="iphone-notif-time">maintenant</div></div>
+            <div class="iphone-notif-title">📖 Exam Marketing — J-3</div>
+            <div class="iphone-notif-body">Il te reste 3 jours. Plan'it te suggère 45 min ce soir pour réviser les cas concurrentiels.</div>
+          </div>
+          <div class="iphone-notif">
+            <div class="iphone-notif-top"><div class="iphone-notif-app"><div class="iphone-app-dot" style="background:#D69E2E">🔥</div>Plan'it</div><div class="iphone-notif-time">il y a 2 min</div></div>
+            <div class="iphone-notif-title">⚠️ Score de pression : 78/100</div>
+            <div class="iphone-notif-body">Semaine chargée détectée. Pense à prévoir une pause demain matin avant tes cours.</div>
+          </div>
+          <div class="iphone-notif">
+            <div class="iphone-notif-top"><div class="iphone-notif-app"><div class="iphone-app-dot" style="background:var(--perso)">🔔</div>Plan'it</div><div class="iphone-notif-time">il y a 1h</div></div>
+            <div class="iphone-notif-title">📅 RDV médecin — demain 9h00</div>
+            <div class="iphone-notif-body">Déplacement estimé : 25 min. Plan'it te suggère de partir à 8h30.</div>
+          </div>
+          <div class="iphone-home"></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="notif-explanation"><div class="notif-bar" style="background:var(--school)"></div><div><div class="notif-exp-title">📖 Rappel révision</div><div class="notif-exp-body">Déclenchée automatiquement selon le temps de révision que tu as défini. Ici J-3 avant l'exam Marketing, avec un créneau concret suggéré par l'IA.</div></div></div>
+      <div class="notif-explanation"><div class="notif-bar" style="background:#D69E2E"></div><div><div class="notif-exp-title">🔥 Alerte de pression</div><div class="notif-exp-body">Envoyée quand le score de pression dépasse un seuil critique. L'IA ne se contente pas d'alerter — elle conseille une action concrète.</div></div></div>
+      <div class="notif-explanation"><div class="notif-bar" style="background:var(--perso)"></div><div><div class="notif-exp-title">📅 Rappel RDV personnel</div><div class="notif-exp-body">Intègre le temps de déplacement estimé pour ne jamais arriver en retard à un rendez-vous perso, même en semaine chargée.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══════════════════════════════════════ -->
+<section class="testimonials" id="temoignages">
+  <div class="section-label">Témoignages</div>
+  <h2 class="section-title">Ce qu'en disent les alternants</h2>
+  <p class="section-sub">Testée par de vrais alternants dans des écoles partenaires.</p>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Avant Plan'it je jonglais entre Google Calendar, l'ENT de mon école et des post-its. Maintenant j'ai tout au même endroit et l'IA me rappelle mes révisions avant même que j'y pense."</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:var(--teal)">L</div><div><div class="testi-name">Lucas, 20 ans</div><div class="testi-role">Alternant en école de commerce · Lyon</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Le score de pression m'a vraiment aidé à anticiper les semaines chargées. Je savais à l'avance que la semaine avec la soutenance et le Sprint Review allait être intense, donc j'ai pu m'organiser."</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:var(--pro)">M</div><div><div class="testi-name">Mats, 22 ans</div><div class="testi-role">Alternant ingénieur · Grenoble</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-text">"Je change de lieu de vie chaque semaine entre Paris et la banlieue pour mon alternance. Plan'it différencie clairement mes semaines et m'aide à ne pas perdre le fil de mes deux agendas."</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:var(--perso)">L</div><div><div class="testi-name">Lola, 21 ans</div><div class="testi-role">Alternante en assurance · Paris</div></div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem"><a href="temoignages.html" class="btn-ghost">Voir tous les témoignages →</a></div>
+</section>
+
+<!-- ══ PRICING ════════════════════════════════════════════ -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label">Tarifs</div>
+  <h2 class="section-title">Simple et accessible</h2>
+  <p class="section-sub">Conçu pour le budget d'un alternant. Commence gratuitement, passe au plan complet quand tu en as besoin.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="pricing-name">Gratuit</div>
+      <div class="pricing-price">0 €<small>/mois</small></div>
+      <div class="pricing-sub">Pour découvrir Plan'it sans engagement</div>
+      <ul class="pricing-feats">
+        <li><span class="check">✓</span> 1 agenda unifié</li>
+        <li><span class="check">✓</span> Vue semaine & mois</li>
+        <li><span class="check">✓</span> 5 rappels / mois</li>
+        <li style="color:var(--text-light)">✗ IA planificatrice</li>
+        <li style="color:var(--text-light)">✗ Score de pression</li>
+        <li style="color:var(--text-light)">✗ Résumé journée</li>
+      </ul>
+      <button class="pricing-btn pricing-btn-outline" onclick="openModal()">Commencer gratuitement</button>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="pricing-badge">⭐ Recommandé</div>
+      <div class="pricing-name">Alternant</div>
+      <div class="pricing-price">5 €<small>/mois</small></div>
+      <div class="pricing-sub">Tout ce qu'il te faut · 1 mois offert</div>
+      <ul class="pricing-feats">
+        <li><span class="check">✓</span> Agendas illimités</li>
+        <li><span class="check">✓</span> IA planificatrice complète</li>
+        <li><span class="check">✓</span> Rappels intelligents illimités</li>
+        <li><span class="check">✓</span> Score de pression hebdo</li>
+        <li><span class="check">✓</span> Résumé journée en 30s</li>
+        <li><span class="check">✓</span> Support prioritaire</li>
+      </ul>
+      <button class="pricing-btn pricing-btn-filled" onclick="openModal()">Essai gratuit 1 mois →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ════════════════════════════════════════════════ -->
+<section class="faq-section" id="faq">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title">Questions fréquentes</h2>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Plan'it est-il vraiment gratuit ?</div><div class="faq-answer"><div class="faq-answer-inner">Oui, la version gratuite est disponible sans limite de durée. Elle inclut 1 agenda unifié, la vue semaine et mois, et 5 rappels par mois. Le plan Alternant à 5 €/mois offre les fonctionnalités avancées dont l'IA et le score de pression, avec 1 mois offert sans CB.</div></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Comment fonctionne la synchronisation des agendas ?</div><div class="faq-answer"><div class="faq-answer-inner">Plan'it centralise tes événements dans un seul espace. Tu peux importer ton emploi du temps depuis ton ENT, Google Calendar ou Outlook. L'IA détecte automatiquement les semaines école et entreprise selon ton rythme d'alternance.</div></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Les rappels sont-ils personnalisables ?</div><div class="faq-answer"><div class="faq-answer-inner">Absolument. Pour chaque exam ou deadline, tu définis combien de temps tu as besoin pour préparer. Plan'it calcule alors les jalons (J-15, J-7, J-3, J-1) et t'envoie des notifications au bon moment, avec un créneau de révision suggéré selon ton planning du moment.</div></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Est-ce disponible sur iPhone et Android ?</div><div class="faq-answer"><div class="faq-answer-inner">Plan'it est accessible depuis ton navigateur sur mobile et desktop. Une application native iOS et Android est en cours de développement et sera disponible courant 2026.</div></div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Mes données sont-elles sécurisées ?</div><div class="faq-answer"><div class="faq-answer-inner">Oui. Tes données sont hébergées en Europe (RGPD compliant), chiffrées en transit et au repos. Nous ne revendons jamais tes données. Tu peux supprimer ton compte et toutes tes données à tout moment depuis les paramètres.</div></div></div>
+  </div>
+  <div style="text-align:center;margin-top:2rem"><a href="faq.html" class="btn-ghost">Voir toutes les questions →</a></div>
+</section>
+
+<!-- ══ CTA NEWSLETTER ════════════════════════════════════ -->
+<div class="cta-banner">
+  <h2>Reste dans la boucle 📬</h2>
+  <p>Reçois les mises à jour Plan'it, des conseils d'organisation pour alternants et nos actus en avant-première.</p>
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="ton@email.fr" id="newsletterEmail">
+    <button class="cta-submit" onclick="submitNewsletter()">S'abonner</button>
+  </div>
+  <p id="newsletterMsg" style="color:white;margin-top:1rem;font-weight:600;display:none">✅ Super ! Tu es inscrit à la newsletter Plan'it.</p>
+</div>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Plan'it</div>
+      <p class="footer-desc">L'agenda cloud intelligent conçu pour les alternants. Centralise, planifie, et libère ta charge mentale.</p>
+      <p style="font-size:.78rem">Lola Ravé · Mats Brunetti · Mathieu Gardent · Titouan Vuillet · Lucas Poiret</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produit</h4>
+      <ul>
+        <li><a href="#features">Fonctionnalités</a></li>
+        <li><a href="#pricing">Tarifs</a></li>
+        <li><a href="temoignages.html">Témoignages</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="cgu.html">CGU</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Plan'it — Tous droits réservés</span>
+    <span>Made with ❤️ par des alternants, pour des alternants</span>
+  </div>
+</footer>
+
+<script>
+  // Modal
+  function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+  function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); document.getElementById('modalContent').style.display=''; document.getElementById('modalSuccess').style.display='none'; }
+  function closeModalOutside(e) { if(e.target===document.getElementById('modalOverlay')) closeModal(); }
+  function submitSignup() {
+    const email = document.getElementById('signupEmail').value;
+    if(!email || !email.includes('@')) { alert('Merci d\'entrer une adresse email valide.'); return; }
+    document.getElementById('modalContent').style.display='none';
+    document.getElementById('modalSuccess').style.display='block';
+  }
+
+  // Newsletter
+  function submitNewsletter() {
+    const email = document.getElementById('newsletterEmail').value;
+    if(!email || !email.includes('@')) { alert('Merci d\'entrer une adresse email valide.'); return; }
+    document.getElementById('newsletterMsg').style.display='block';
+    document.getElementById('newsletterEmail').value='';
+  }
+
+  // FAQ accordion
+  function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => { if(e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i*80); });
+  }, { threshold:0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Nav active
+  const sections = document.querySelectorAll('section[id]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur='';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop-80) cur=s.id; });
+    navAs.forEach(a => { a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+  });
+</script>
+</body>
+</html>

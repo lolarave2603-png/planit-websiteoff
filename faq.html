@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Plan'it</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#3D9B8F;--teal-light:#5BB5A8;--teal-pale:#EBF8F5;--dark:#2C3E50;--text:#1A2533;--text-mid:#4A5568;--text-light:#8FA3B1;--bg:#F7F9FC;--white:#fff;--border:#E2EAF0;--radius:14px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);}
+  nav{background:rgba(255,255,255,.95);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;position:sticky;top:0;z-index:100;}
+  .nav-logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--teal);text-decoration:none;}
+  .back-link{color:var(--text-mid);text-decoration:none;font-size:.9rem;}
+  .back-link:hover{color:var(--teal);}
+  .page-hero{background:linear-gradient(135deg,#F0F7F6,#F7F9FC);padding:5rem 7% 3rem;text-align:center;}
+  .section-label{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem;}
+  .page-hero h1{font-family:'DM Serif Display',serif;font-size:2.5rem;margin-bottom:.75rem;}
+  .page-hero p{color:var(--text-mid);max-width:480px;margin:0 auto;line-height:1.6;}
+  .faq-container{max-width:720px;margin:3rem auto;padding:0 5% 4rem;}
+  .faq-category{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:2rem 0 1rem;}
+  .faq-item{background:white;border-radius:10px;border:1px solid var(--border);margin-bottom:.75rem;overflow:hidden;}
+  .faq-question{padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .2s;gap:1rem;}
+  .faq-question:hover{background:var(--teal-pale);}
+  .faq-question::after{content:'+';font-size:1.3rem;color:var(--teal);transition:transform .3s;flex-shrink:0;}
+  .faq-item.open .faq-question::after{transform:rotate(45deg);}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-answer-inner{padding:0 1.5rem 1.2rem;font-size:.9rem;color:var(--text-mid);line-height:1.7;}
+  .faq-item.open .faq-answer{max-height:400px;}
+  .cta-box{background:var(--teal);border-radius:16px;padding:2.5rem;text-align:center;color:white;margin-top:3rem;}
+  .cta-box h3{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:.5rem;}
+  .cta-box p{color:rgba(255,255,255,.8);margin-bottom:1.5rem;}
+  .cta-box a{display:inline-block;padding:.75rem 2rem;background:white;color:var(--teal);border-radius:8px;text-decoration:none;font-weight:700;transition:all .2s;}
+  .cta-box a:hover{transform:translateY(-2px);}
+  footer{background:var(--dark);color:rgba(255,255,255,.55);padding:2rem 7%;text-align:center;font-size:.85rem;}
+  footer a{color:var(--teal-light);text-decoration:none;}
+</style>
+</head>
+<body>
+<nav><a href="index.html" class="nav-logo">Plan'it</a><a href="index.html" class="back-link">← Retour à l'accueil</a></nav>
+<div class="page-hero">
+  <div class="section-label">FAQ</div>
+  <h1>Questions fréquentes</h1>
+  <p>Tout ce que tu veux savoir sur Plan'it. Tu ne trouves pas ta réponse ? <a href="contact.html" style="color:var(--teal)">Contacte-nous →</a></p>
+</div>
+<div class="faq-container">
+  <div class="faq-category">Général</div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Plan'it est-il vraiment gratuit ?</div><div class="faq-answer"><div class="faq-answer-inner">Oui ! La version gratuite est disponible sans limite de durée. Elle inclut 1 agenda unifié, la vue semaine et mois, et 5 rappels par mois. Le plan Alternant à 5 €/mois donne accès à toutes les fonctionnalités avancées avec 1 mois offert, sans CB requise.</div></div></div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Plan'it est-il disponible sur mobile ?</div><div class="faq-answer"><div class="faq-answer-inner">Plan'it est accessible depuis ton navigateur sur mobile (iOS et Android) et desktop. Il est entièrement responsive. Une application native est en cours de développement pour courant 2026.</div></div></div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Qui a créé Plan'it ?</div><div class="faq-answer"><div class="faq-answer-inner">Plan'it a été imaginé et développé par Lola Ravé, Mats Brunetti, Mathieu Gardent, Titouan Vuillet et Lucas Poiret — cinq étudiants alternants qui ont vécu les problèmes d'organisation au quotidien et décidé d'y répondre.</div></div></div>
+
+  <div class="faq-category">Fonctionnalités</div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Comment fonctionne la synchronisation des agendas ?</div><div class="faq-answer"><div class="faq-answer-inner">Plan'it centralise tes événements dans un seul espace. Tu peux importer ton emploi du temps depuis ton ENT, Google Calendar ou Outlook. L'IA détecte automatiquement tes semaines école et entreprise selon ton rythme d'alternance et code chaque événement par couleur.</div></div></div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Les rappels sont-ils personnalisables ?</div><div class="faq-answer"><div class="faq-answer-inner">Absolument. Pour chaque exam ou deadline, tu définis le temps dont tu as besoin pour préparer. Plan'it calcule les jalons (J-15, J-7, J-3, J-1) et t'envoie des notifications au bon moment, avec un créneau de révision suggéré selon ton planning du moment.</div></div></div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Comment fonctionne le score de pression ?</div><div class="faq-answer"><div class="faq-answer-inner">Le score de pression est calculé chaque semaine en analysant le nombre d'événements, leur densité, les deadlines à venir et ton historique. Un score élevé (>70) déclenche une notification avec un conseil concret pour alléger ta semaine.</div></div></div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Qu'est-ce que le résumé de journée en 30s ?</div><div class="faq-answer"><div class="faq-answer-inner">Chaque matin à l'heure que tu choisis, Plan'it t'envoie un récapitulatif de ta journée : tes événements, les rappels du jour, ton score de pression et les conseils de l'IA. Tout ce qu'il te faut pour démarrer sans stress en moins de 30 secondes.</div></div></div>
+
+  <div class="faq-category">Sécurité & Données</div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Mes données sont-elles sécurisées ?</div><div class="faq-answer"><div class="faq-answer-inner">Oui. Tes données sont hébergées en Europe (conformité RGPD), chiffrées en transit (HTTPS) et au repos. Nous ne revendons jamais tes données à des tiers. Tu peux exporter ou supprimer toutes tes données à tout moment depuis les paramètres.</div></div></div>
+  <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Puis-je supprimer mon compte ?</div><div class="faq-answer"><div class="faq-answer-inner">Oui, à tout moment depuis Paramètres > Mon compte > Supprimer mon compte. Toutes tes données sont effacées définitivement dans les 30 jours suivant la suppression.</div></div></div>
+
+  <div class="cta-box">
+    <h3>Tu n'as pas trouvé ta réponse ?</h3>
+    <p>Notre équipe répond sous 48h, même le week-end.</p>
+    <a href="contact.html">Nous contacter →</a>
+  </div>
+</div>
+<footer>© 2026 Plan'it — <a href="index.html">Accueil</a> · <a href="contact.html">Contact</a> · <a href="mentions-legales.html">Mentions légales</a></footer>
+</body>
+</html>

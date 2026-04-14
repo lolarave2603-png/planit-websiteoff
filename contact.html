@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Plan'it</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#3D9B8F;--teal-light:#5BB5A8;--teal-pale:#EBF8F5;--orange:#E8834A;--dark:#2C3E50;--text:#1A2533;--text-mid:#4A5568;--text-light:#8FA3B1;--bg:#F7F9FC;--white:#fff;--border:#E2EAF0;--radius:14px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);}
+  nav{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;position:sticky;top:0;z-index:100;}
+  .nav-logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--teal);text-decoration:none;}
+  .back-link{color:var(--text-mid);text-decoration:none;font-size:.9rem;}
+  .back-link:hover{color:var(--teal);}
+  .page-hero{background:linear-gradient(135deg,#F0F7F6,#F7F9FC);padding:5rem 7% 3rem;text-align:center;}
+  .section-label{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem;}
+  .page-hero h1{font-family:'DM Serif Display',serif;font-size:2.5rem;margin-bottom:.75rem;}
+  .page-hero p{color:var(--text-mid);font-size:1rem;max-width:480px;margin:0 auto;line-height:1.6;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding:4rem 7%;max-width:1000px;margin:0 auto;}
+  .contact-info h2{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:1rem;}
+  .contact-info p{color:var(--text-mid);line-height:1.7;margin-bottom:1.5rem;font-size:.95rem;}
+  .contact-chip{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;background:white;border:1px solid var(--border);border-radius:10px;margin-bottom:.75rem;font-size:.9rem;color:var(--text-mid);}
+  .contact-chip strong{color:var(--text);}
+  .form-card{background:white;border-radius:var(--radius);padding:2rem;box-shadow:0 8px 32px rgba(0,0,0,.07);border:1px solid var(--border);}
+  .form-card h3{font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;}
+  .field{margin-bottom:1rem;}
+  .field label{display:block;font-size:.8rem;font-weight:600;color:var(--text-mid);margin-bottom:.35rem;}
+  .field input,.field textarea,.field select{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;background:white;}
+  .field input:focus,.field textarea:focus{border-color:var(--teal);}
+  .field textarea{height:120px;resize:vertical;}
+  .btn-send{width:100%;padding:.85rem;background:var(--teal);color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;}
+  .btn-send:hover{background:var(--teal-light);}
+  .success-msg{display:none;background:var(--teal-pale);border:1px solid var(--teal);border-radius:8px;padding:1rem;color:var(--teal);font-weight:600;text-align:center;margin-top:1rem;}
+  footer{background:var(--dark);color:rgba(255,255,255,.55);padding:2rem 7%;text-align:center;font-size:.85rem;margin-top:3rem;}
+  footer a{color:var(--teal-light);text-decoration:none;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Plan'it</a>
+  <a href="index.html" class="back-link">← Retour à l'accueil</a>
+</nav>
+<div class="page-hero">
+  <div class="section-label">Contact</div>
+  <h1>On est là pour toi</h1>
+  <p>Une question, un bug, une idée de fonctionnalité ? Écris-nous, on répond sous 48h.</p>
+</div>
+<div class="contact-grid">
+  <div class="contact-info">
+    <h2>Parle-nous de ton projet</h2>
+    <p>Plan'it est une start-up fondée par des étudiants alternants. On est encore en phase de développement et chaque retour compte énormément pour nous.</p>
+    <p>Tu veux tester l'application en avant-première, proposer un partenariat avec ton école ou ton entreprise ? On est preneurs.</p>
+    <div class="contact-chip"><span>📧</span><div><strong>Email général</strong><br>contact@planit-app.fr</div></div>
+    <div class="contact-chip"><span>🤝</span><div><strong>Partenariats écoles</strong><br>partenariats@planit-app.fr</div></div>
+    <div class="contact-chip"><span>🐛</span><div><strong>Bug ou suggestion</strong><br>Via le formulaire ci-contre</div></div>
+    <div class="contact-chip"><span>📍</span><div><strong>Basés à</strong><br>Lyon, France</div></div>
+  </div>
+  <div class="form-card">
+    <h3>Envoie-nous un message</h3>
+    <div class="field"><label>Prénom</label><input type="text" placeholder="Lucas"></div>
+    <div class="field"><label>Email</label><input type="email" placeholder="lucas@email.fr"></div>
+    <div class="field"><label>Sujet</label>
+      <select>
+        <option>Question sur le produit</option>
+        <option>Bug / Problème technique</option>
+        <option>Partenariat école</option>
+        <option>Partenariat entreprise</option>
+        <option>Presse / Média</option>
+        <option>Autre</option>
+      </select>
+    </div>
+    <div class="field"><label>Message</label><textarea placeholder="Dis-nous tout..."></textarea></div>
+    <button class="btn-send" onclick="sendContact()">Envoyer le message →</button>
+    <div class="success-msg" id="contactSuccess">✅ Message envoyé ! On te répond sous 48h.</div>
+  </div>
+</div>
+<footer>© 2026 Plan'it — <a href="index.html">Accueil</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></footer>
+<script>function sendContact(){document.getElementById('contactSuccess').style.display='block';}</script>
+</body>
+</html>

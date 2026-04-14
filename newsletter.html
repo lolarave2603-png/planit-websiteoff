@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newsletter — Plan'it</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#3D9B8F;--teal-light:#5BB5A8;--teal-pale:#EBF8F5;--orange:#E8834A;--dark:#2C3E50;--text:#1A2533;--text-mid:#4A5568;--text-light:#8FA3B1;--bg:#F7F9FC;--white:#fff;--border:#E2EAF0;--radius:14px;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);min-height:100vh;display:flex;flex-direction:column;}
+  nav{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;}
+  .nav-logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--teal);text-decoration:none;}
+  .back-link{color:var(--text-mid);text-decoration:none;font-size:.9rem;display:flex;align-items:center;gap:.4rem;}
+  .back-link:hover{color:var(--teal);}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 5%;}
+  .card{background:white;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.08);padding:3rem;max-width:560px;width:100%;text-align:center;}
+  .card-icon{font-size:3rem;margin-bottom:1.5rem;}
+  .card h1{font-family:'DM Serif Display',serif;font-size:2rem;margin-bottom:.75rem;}
+  .card p{color:var(--text-mid);line-height:1.7;margin-bottom:2rem;}
+  .perks{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:2rem;text-align:left;}
+  .perk{background:var(--teal-pale);border-radius:10px;padding:.85rem 1rem;font-size:.85rem;color:var(--teal);font-weight:500;display:flex;align-items:center;gap:.5rem;}
+  .form-group{display:flex;flex-direction:column;gap:.75rem;}
+  .input{padding:.85rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s;}
+  .input:focus{border-color:var(--teal);}
+  .btn{padding:.9rem;background:var(--teal);color:white;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;}
+  .btn:hover{background:var(--teal-light);transform:translateY(-1px);}
+  .note{font-size:.78rem;color:var(--text-light);margin-top:.75rem;}
+  .success{display:none;text-align:center;padding:1rem;}
+  .success-icon{font-size:3rem;margin-bottom:1rem;}
+  .success h2{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:.5rem;}
+  .success p{color:var(--text-mid);line-height:1.6;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Plan'it</a>
+  <a href="index.html" class="back-link">← Retour à l'accueil</a>
+</nav>
+<main>
+  <div class="card">
+    <div id="formArea">
+      <div class="card-icon">📬</div>
+      <h1>Reste dans la boucle</h1>
+      <p>Reçois les mises à jour Plan'it, des conseils d'organisation pour alternants et nos actus en avant-première. Pas de spam, promis.</p>
+      <div class="perks">
+        <div class="perk">📅 Nouveautés produit</div>
+        <div class="perk">🎓 Conseils alternants</div>
+        <div class="perk">🔔 Tips organisation</div>
+        <div class="perk">🎁 Offres exclusives</div>
+      </div>
+      <div class="form-group">
+        <input class="input" type="text" placeholder="Ton prénom" id="nlPrenom">
+        <input class="input" type="email" placeholder="Ton adresse email" id="nlEmail">
+        <button class="btn" onclick="submitNl()">S'abonner à la newsletter →</button>
+      </div>
+      <p class="note">En t'inscrivant tu acceptes de recevoir nos emails. Désabonnement en 1 clic à tout moment.</p>
+    </div>
+    <div class="success" id="successArea">
+      <div class="success-icon">🎉</div>
+      <h2>Tu es dans la liste !</h2>
+      <p>Merci <strong id="successName"></strong> ! Tu recevras notre prochaine newsletter directement dans ta boîte mail. En attendant, découvre Plan'it.</p>
+      <br>
+      <a href="index.html" style="display:inline-block;margin-top:.5rem;padding:.75rem 1.5rem;background:var(--teal);color:white;border-radius:10px;text-decoration:none;font-weight:600;">Voir Plan'it →</a>
+    </div>
+  </div>
+</main>
+<script>
+function submitNl(){
+  const email=document.getElementById('nlEmail').value;
+  const prenom=document.getElementById('nlPrenom').value||'toi';
+  if(!email||!email.includes('@')){alert('Merci d\'entrer une adresse email valide.');return;}
+  document.getElementById('successName').textContent=prenom;
+  document.getElementById('formArea').style.display='none';
+  document.getElementById('successArea').style.display='block';
+}
+</script>
+</body>
+</html>
